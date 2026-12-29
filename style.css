@@ -128,6 +128,12 @@ th:first-child,td:first-child{white-space:nowrap;width:1%}
 .shots span{display:block;padding:6px 2px}
 .shots a:hover span{color:var(--accent);text-decoration:underline}
 
+.minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:8px 0 12px}
+.mini{display:block;color:var(--ink);text-decoration:none;font-size:.88rem;line-height:1.4}
+.mini img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.mini span{display:block;padding:4px 1px}
+.mini:hover span{color:var(--accent);text-decoration:underline}
+
 /* Language switch */
 .langs{display:flex;gap:2px;justify-self:end}
 .langs button{background:none;color:var(--soft);font-size:.88rem;font-weight:500;padding:6px 9px;min-height:44px;white-space:nowrap}
