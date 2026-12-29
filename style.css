@@ -121,6 +121,13 @@ tr:last-child td{border-bottom:0}
 th{font-size:.88rem;color:var(--soft);font-weight:600;white-space:nowrap}
 th:first-child,td:first-child{white-space:nowrap;width:1%}
 
+/* Video cards */
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;margin:16px 0}
+.shots a{display:block;color:var(--ink);text-decoration:none;font-weight:600}
+.shots img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.shots span{display:block;padding:6px 2px}
+.shots a:hover span{color:var(--accent);text-decoration:underline}
+
 /* Language switch */
 .langs{display:flex;gap:2px;justify-self:end}
 .langs button{background:none;color:var(--soft);font-size:.88rem;font-weight:500;padding:6px 9px;min-height:44px;white-space:nowrap}
