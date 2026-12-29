@@ -13,16 +13,17 @@
 <body>
 <main id="login">
   <form id="form">
-    <h1>训练计划</h1>
-    <label>账号<input id="user" autocomplete="username" autocapitalize="none" required></label>
-    <label>密码<input id="pass" type="password" autocomplete="current-password" required></label>
-    <label class="check"><input id="keep" type="checkbox"> 在这台设备上保持登录</label>
-    <button id="go">登录</button>
+    <div class="langs" role="group" aria-label="语言 / Langue"><button type="button" data-lang="zh" lang="zh-CN">中文</button><button type="button" data-lang="fr" lang="fr">Français</button></div>
+    <h1 data-t="site">训练计划</h1>
+    <label><span data-t="user">账号</span><input id="user" autocomplete="username" autocapitalize="none" required></label>
+    <label><span data-t="pass">密码</span><input id="pass" type="password" autocomplete="current-password" required></label>
+    <label class="check"><input id="keep" type="checkbox"><span data-t="keep">在这台设备上保持登录</span></label>
+    <button id="go" data-t="go">登录</button>
     <p id="msg" role="alert"></p>
   </form>
 </main>
 <div id="app" hidden>
-  <header><a href="#" class="brand">训练计划</a><button id="out" class="quiet">退出</button></header>
+  <header><a href="#" class="brand" data-t="site">训练计划</a><div class="langs" role="group" aria-label="语言 / Langue"><button type="button" data-lang="zh" lang="zh-CN">中文</button><button type="button" data-lang="fr" lang="fr">Français</button></div><button id="out" class="quiet" data-t="out">退出</button></header>
   <main id="view"></main>
 </div>
 <script src="app.js"></script>
