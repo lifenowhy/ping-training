@@ -61,6 +61,7 @@ function route() {
     const p = inLang(found);
     document.title = p.title;
     const body = el("article"); body.innerHTML = p.html;
+    for (const i of body.querySelectorAll("img[data-img]")) i.src = "data:image/jpeg;base64," + p.img[i.dataset.img];
     for (const a of body.querySelectorAll("a")) {
       if (/^\d{4}$/.test(a.textContent.trim())) a.classList.add("clip");
     }
