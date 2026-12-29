@@ -33,18 +33,43 @@ function route() {
   if (p) {
     document.title = p.title;
     const body = el("article"); body.innerHTML = p.html;
-    v.append(el("a", { href: "#", textContent: "← 全部计划" }), el("h1", { textContent: p.title }), el("p", { className: "meta", textContent: p.date + " · " + p.summary }), body);
+    for (const a of body.querySelectorAll("a")) {
+      if (/^\d{4}$/.test(a.textContent.trim())) a.classList.add("clip");
+    }
+    const back = el("a", { href: "#", className: "back", textContent: "← 全部计划" });
+    const parts = [
+      back,
+      el("h1", { textContent: p.title }),
+      el("p", { className: "meta", textContent: p.date + " · " + p.summary })
+    ];
+    const headings = Array.from(body.querySelectorAll("h2"));
+    if (headings.length > 1) {
+      const toc = el("nav", { className: "toc" });
+      toc.setAttribute("aria-label", "本页目录");
+      for (const h of headings) {
+        h.tabIndex = -1;
+        const btn = el("button", { type: "button", textContent: h.textContent });
+        btn.onclick = () => { h.scrollIntoView({ behavior: "smooth", block: "start" }); h.focus({ preventScroll: true }); };
+        toc.append(btn);
+      }
+      parts.push(toc);
+    }
+    const topBtn = el("button", { type: "button", className: "quiet", textContent: "↑ 回到顶部" });
+    topBtn.onclick = () => scrollTo({ top: 0, behavior: "smooth" });
+    const foot = el("nav", { className: "foot-nav" }, el("a", { href: "#", className: "back", textContent: "← 全部计划" }), topBtn);
+    parts.push(body, foot);
+    v.append(...parts);
     return;
   }
   document.title = "训练计划";
-  const q = el("input", { type: "search", placeholder: "搜索，例如：拉下旋、步法、发球" });
+  const q = el("input", { type: "search", className: "search", placeholder: "搜索，例如：拉下旋、步法、发球" });
   q.setAttribute("aria-label", "搜索训练计划");
   const list = el("ul", { className: "list" });
   const draw = () => {
     const w = q.value.trim().toLowerCase();
     const hit = plans.filter(x => (x.title + x.summary + x.text).toLowerCase().includes(w));
     list.replaceChildren(...hit.map(x => el("li", {}, el("a", { href: "#" + x.id }, el("strong", { textContent: x.title }), el("span", { className: "meta", textContent: x.date + " · " + x.summary })))));
-    if (!hit.length) list.append(el("li", { textContent: "没有找到相关计划，换个词试试。" }));
+    if (!hit.length) list.append(el("li", { className: "empty", textContent: "没有找到相关计划，换个词试试。" }));
   };
   q.oninput = draw; draw();
   v.append(el("h1", { textContent: "全部计划" }), q, list);
@@ -64,4 +89,8 @@ $("form").onsubmit = async e => {
 $("out").onclick = () => { localStorage.removeItem(STORE); location.hash = ""; location.reload(); };
 addEventListener("hashchange", route);
 const saved = localStorage.getItem(STORE);
-if (saved) open(b64(saved)).catch(err => { if (err.name === "OperationError") localStorage.removeItem(STORE); });
+if (saved) {
+  Promise.resolve().then(() => open(b64(saved))).catch(err => {
+    if (err.name === "OperationError" || err.name === "InvalidCharacterError" || err.name === "DataError") localStorage.removeItem(STORE);
+  });
+}
